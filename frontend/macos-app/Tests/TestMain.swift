@@ -88,6 +88,14 @@ func runAllTests() async -> Int32 {
 
     print("ToolsConfig")
     await runToolsConfigTests(runner)
+    print("")
+
+    print("DocumentText")
+    await runDocumentTextTests(runner)
+    print("")
+
+    print("ToolArgumentParsing")
+    await runToolArgumentParsingTests(runner)
 
     return runner.finish()
 }

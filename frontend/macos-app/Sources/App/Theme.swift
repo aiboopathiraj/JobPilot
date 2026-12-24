@@ -27,16 +27,40 @@ struct BrandMark: View {
     var size: CGFloat = 30
 
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-            .fill(JPTheme.accentGradient)
-            .frame(width: size, height: size)
-            .overlay(
-                Image(systemName: "briefcase.fill")
-                    .font(.system(size: size * 0.46, weight: .semibold))
-                    .foregroundColor(.white)
-            )
-            .shadow(color: JPTheme.accent.opacity(0.28), radius: 5, x: 0, y: 2)
+        Group {
+            if let icon = Self.appIcon {
+                Image(nsImage: icon)
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(contentMode: .fit)
+            } else {
+                RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+                    .fill(JPTheme.accentGradient)
+                    .overlay(
+                        Image(systemName: "briefcase.fill")
+                            .font(.system(size: size * 0.46, weight: .semibold))
+                            .foregroundColor(.white)
+                    )
+            }
+        }
+        .frame(width: size, height: size)
+        .shadow(color: JPTheme.accent.opacity(0.24), radius: 5, x: 0, y: 2)
     }
+
+    /// The bundled 1024px app icon, cropped to the rounded tile so it fills the
+    /// mark without its surrounding shadow margin. Falls back to the SF Symbol
+    /// tile when the artwork is missing.
+    private static let appIcon: NSImage? = {
+        guard let url = Bundle.main.url(forResource: "AppIcon", withExtension: "png"),
+              let source = NSImage(contentsOf: url) else { return nil }
+        var rect = NSRect(origin: .zero, size: source.size)
+        guard let cg = source.cgImage(forProposedRect: &rect, context: nil, hints: nil) else { return source }
+        let side = min(cg.width, cg.height)
+        let inset = CGFloat(side) * (100.0 / 1024.0)
+        let cropRect = CGRect(x: inset, y: inset, width: CGFloat(side) - inset * 2, height: CGFloat(side) - inset * 2)
+        guard let cropped = cg.cropping(to: cropRect) else { return source }
+        return NSImage(cgImage: cropped, size: NSSize(width: 824, height: 824))
+    }()
 }
 
 struct StatusPill: View {

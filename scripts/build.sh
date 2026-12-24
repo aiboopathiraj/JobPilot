@@ -50,9 +50,12 @@ echo "==> Compiling JobPilot ($ARCH, macOS 12+ target)"
 cp "$APP_ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 
-# App icon (Dock / Finder / About).
+# App icon (Dock / Finder) plus the PNG used for in-app brand marks.
 if [[ -f "$APP_ROOT/Resources/AppIcon.icns" ]]; then
     cp "$APP_ROOT/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+fi
+if [[ -f "$APP_ROOT/Resources/AppIcon.png" ]]; then
+    cp "$APP_ROOT/Resources/AppIcon.png" "$APP/Contents/Resources/AppIcon.png"
 fi
 
 # Bundle the skill playbooks (plain Markdown instructions, no secrets) so the
