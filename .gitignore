@@ -1,0 +1,19 @@
+# Local secrets / configuration
+.env
+.env.local
+
+.Agent_Workflow
+
+# Build output
+.build/
+dist/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# macOS / Xcode noise
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
